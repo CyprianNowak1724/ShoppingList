@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.CategoryView">
+
+    <Border Style="{StaticResource Card}" Padding="0">
+        <VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12" Padding="16,14"
+                  BackgroundColor="Transparent">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Header_Tapped" />
+                </Grid.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                    <Label x:Name="nameLabel" FontSize="17" FontAttributes="Bold" />
+                    <Label x:Name="counterLabel" Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+                <Label Grid.Column="2" x:Name="toggleLabel" TextColor="{StaticResource Accent}"
+                       FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
+            </Grid>
+
+            <VerticalStackLayout x:Name="itemsCard">
+                <BoxView HeightRequest="1" Color="{StaticResource LineColor}" />
+
+                <VerticalStackLayout Padding="14,0">
+                    <Label x:Name="emptyLabel" Text="Brak produktów w tej kategorii."
+                           Style="{StaticResource Caption}" Margin="0,12" />
+                    <VerticalStackLayout x:Name="itemsLayout" />
+                </VerticalStackLayout>
+
+                <Grid x:Name="actionsLayout" ColumnDefinitions="*,*" ColumnSpacing="8"
+                      Padding="14,6,14,12">
+                    <Button x:Name="removeBoughtButton" Text="Usuń kupione"
+                            Style="{StaticResource SmallActionButton}" Clicked="RemoveBought_Clicked" />
+                    <Button Grid.Column="1" Text="Usuń wszystkie"
+                            Style="{StaticResource SmallDangerActionButton}" Clicked="RemoveAll_Clicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

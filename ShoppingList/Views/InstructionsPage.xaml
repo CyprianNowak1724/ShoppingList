@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.InstructionsPage"
+             Title="Instrukcja"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Style="{StaticResource Header}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Instrukcja" Style="{StaticResource HeaderTitle}" />
+                <Label Text="Krótki opis, jak korzystać z aplikacji."
+                       Style="{StaticResource HeaderSubtitle}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="12">
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="1. Lista" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Produkty są podzielone na kategorie. Dotknij nazwy kategorii, aby ją rozwinąć lub zwinąć." />
+                        <Label Text="Zielony przycisk „+ Dodaj produkt” w prawym dolnym rogu otwiera formularz, w którym wybierasz nazwę, ilość, jednostkę, kategorię i sklep." />
+                        <Label Text="Ilość zmienisz przyciskami + i - albo wpisując ją ręcznie w polu obok. Dla sztuk i opakowań ilość musi być liczbą całkowitą, a dla kg, g, l i ml można wpisać ułamek, np. 0,5." />
+                        <Label Text="Zaznacz pole przy produkcie, gdy go kupisz. Produkt zostanie wyszarzony, przekreślony i przeniesiony na koniec kategorii." />
+                        <Label Text="Przycisk „Usuń” usuwa produkt z listy. Na dole każdej kategorii są przyciski „Usuń kupione” i „Usuń wszystkie”, które usuwają wiele produktów naraz (po potwierdzeniu)." />
+                        <Label Text="Na dole ekranu możesz dodać własną kategorię." />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="2. Do sklepu" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Tutaj widać tylko produkty, których jeszcze nie kupiono. Gdy zaznaczysz produkt jako kupiony, znika z tego ekranu, a na ekranie „Lista” zostaje przekreślony na końcu swojej kategorii." />
+                        <Label Text="Po wybraniu sklepu zobaczysz tylko produkty, które mają przypisany ten sklep. Pozycja „Wszystkie sklepy” pokazuje wszystko. Drugie pole zmienia kolejność: według kategorii, nazwy albo ilości." />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="3. Przepisy" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Przycisk „Dodaj składniki do listy” przenosi składniki przepisu na listę zakupów. Jeśli produkt już jest na liście, zwiększa się tylko jego ilość." />
+                        <Label Text="Każdy przepis ma listę składników i sposób przygotowania krok po kroku." />
+                        <Label Text="Przycisk „+ Dodaj przepis” w prawym dolnym rogu otwiera formularz. Wpisz nazwę, dodaj składniki, opisz sposób przygotowania i zapisz przepis." />
+                        <Label Text="Jeśli otworzysz formularz przez przypadek, naciśnij „Anuluj i wróć”." />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="4. Import i eksport" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Na dole ekranu „Lista” przycisk „Eksportuj” zapisuje listę zakupów razem z przepisami do pliku. Na komputerze plik trafia do folderu „Pobrane”, a na telefonie otwiera się okno „Udostępnij”, w którym można go wysłać albo zapisać." />
+                        <Label Text="Przycisk „Importuj” wczytuje produkty i przepisy z wybranego pliku. Przepis o nazwie, która już jest w aplikacji, jest pomijany." />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="5. Gdy coś nie działa" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Sprawdź, czy wszystkie pola są uzupełnione i czy ilość jest większa od zera." />
+                        <Label Text="Jeśli import się nie udaje, wybierz plik wyeksportowany z tej aplikacji." />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Dane są zapisywane automatycznie w pliku na urządzeniu."
+                       Style="{StaticResource Caption}" HorizontalTextAlignment="Center" Margin="0,0,0,8" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

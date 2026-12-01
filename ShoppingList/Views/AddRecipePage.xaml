@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.AddRecipePage"
+             Title="Nowy przepis"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Style="{StaticResource Header}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nowy przepis" Style="{StaticResource HeaderTitle}" />
+                <Label Text="Wpisz nazwę przepisu i dodaj składniki."
+                       Style="{StaticResource HeaderSubtitle}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="12">
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Nazwa przepisu" Style="{StaticResource FieldLabel}" Margin="0" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="nameEntry" Placeholder="np. Sałatka grecka" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Składniki przepisu" FontSize="16" FontAttributes="Bold" />
+                        <Label x:Name="noIngredientsLabel" Text="Nie dodano jeszcze żadnego składnika."
+                               Style="{StaticResource Caption}" />
+                        <VerticalStackLayout x:Name="ingredientsLayout" Spacing="2">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="0,4">
+                                        <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                            <HorizontalStackLayout Spacing="4">
+                                                <Label Text="{Binding Quantity}" Style="{StaticResource Caption}" />
+                                                <Label Text="{Binding Unit}" Style="{StaticResource Caption}" />
+                                                <Label Text="-" Style="{StaticResource Caption}" />
+                                                <Label Text="{Binding Category}" Style="{StaticResource Caption}" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="1" Text="Usuń" Style="{StaticResource DangerButton}"
+                                                VerticalOptions="Center" Clicked="RemoveIngredient_Clicked" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Nowy składnik" FontSize="16" FontAttributes="Bold" />
+
+                        <Label Text="Nazwa składnika" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="ingredientNameEntry" Placeholder="np. Pomidory" />
+                        </Border>
+
+                        <Label Text="Ilość i jednostka" Style="{StaticResource FieldLabel}" />
+                        <Grid ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="6">
+                            <Button Text="-" Style="{StaticResource SmallButton}" Clicked="Minus_Clicked" />
+                            <Border Style="{StaticResource Field}" Grid.Column="1">
+                                <Entry x:Name="quantityEntry" Text="1" Keyboard="Numeric"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                            <Button Grid.Column="2" Text="+" Style="{StaticResource SmallButton}" Clicked="Plus_Clicked" />
+                            <Border Style="{StaticResource Field}" Grid.Column="3">
+                                <Picker x:Name="unitPicker" Title="Jednostka" />
+                            </Border>
+                        </Grid>
+
+                        <Label Text="Kategoria" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="categoryPicker" />
+                        </Border>
+
+                        <Button Text="Dodaj składnik" Style="{StaticResource OutlineButton}"
+                                Clicked="AddIngredient_Clicked" Margin="0,6,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Sposób przygotowania" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="Każdy krok wpisz w nowej linijce." Style="{StaticResource Caption}" />
+                        <Border Style="{StaticResource Field}">
+                            <Editor x:Name="instructionsEditor"
+                                    Placeholder="1. Umyj i pokrój warzywa.&#10;2. Wymieszaj wszystko w misce." />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Zapisz przepis" Clicked="Save_Clicked" />
+                <Button Text="Anuluj i wróć" Style="{StaticResource SecondaryButton}"
+                        Clicked="Cancel_Clicked" Margin="0,0,0,8" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

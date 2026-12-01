@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.ListPage"
+             Title="Lista"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16,0,16,96" Spacing="14">
+
+                <Border Style="{StaticResource Header}" Padding="4,28,4,0">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Lista zakupów" Style="{StaticResource HeaderTitle}" />
+                        <Label x:Name="countLabel" Text="Do kupienia: 0" Style="{StaticResource HeaderSubtitle}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Field}" BackgroundColor="{StaticResource CardBackground}">
+                    <Entry x:Name="searchEntry" Placeholder="Szukaj produktu"
+                           TextChanged="Search_TextChanged" />
+                </Border>
+
+                <Label x:Name="noResultsLabel" Text="Nie znaleziono produktu o takiej nazwie."
+                       Style="{StaticResource Caption}" IsVisible="False" />
+
+                <VerticalStackLayout x:Name="categoriesLayout" Spacing="12" />
+
+                <Border Style="{StaticResource Card}" Margin="0,8,0,0">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Nowa kategoria" Style="{StaticResource SectionTitle}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Border Style="{StaticResource Field}">
+                                <Entry x:Name="categoryEntry" Placeholder="np. Słodycze" />
+                            </Border>
+                            <Button Grid.Column="1" Text="Dodaj" Style="{StaticResource OutlineButton}"
+                                    Clicked="AddCategory_Clicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Udostępnianie" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Zapisz listę i przepisy do pliku albo wczytaj je z pliku."
+                               Style="{StaticResource Caption}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Text="Importuj" Style="{StaticResource SecondaryButton}"
+                                    Clicked="Import_Clicked" />
+                            <Button Grid.Column="1" Text="Eksportuj" Style="{StaticResource SecondaryButton}"
+                                    Clicked="Export_Clicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Text="+  Dodaj produkt" Style="{StaticResource FloatingButton}"
+                Clicked="AddProduct_Clicked" />
+    </Grid>
+</ContentPage>
