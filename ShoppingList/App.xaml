@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <Color x:Key="PageBackground">#F4F3EE</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="InputBackground">#FAFAF7</Color>
+            <Color x:Key="FieldBorder">#D7D6CE</Color>
+            <Color x:Key="LineColor">#ECEBE5</Color>
+            <Color x:Key="MainText">#1E2420</Color>
+            <Color x:Key="MutedText">#79807A</Color>
+            <Color x:Key="Accent">#2E6A4F</Color>
+            <Color x:Key="OnAccent">#FFFFFF</Color>
+            <Color x:Key="Fresh">#3B7D5C</Color>
+            <Color x:Key="SecondaryBackground">#E8EEE9</Color>
+            <Color x:Key="Danger">#B3261E</Color>
+            <Color x:Key="SoftDanger">#F9E5E3</Color>
+            <Color x:Key="OptionalText">#7A5A0A</Color>
+            <Color x:Key="OptionalBackground">#F6EBC8</Color>
+
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource PageBackground}" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource MainText}" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource MainText}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource MutedText}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource MainText}" />
+                <Setter Property="TitleColor" Value="{StaticResource MutedText}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource MainText}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource MutedText}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="AutoSize" Value="TextChanges" />
+                <Setter Property="MinimumHeightRequest" Value="110" />
+            </Style>
+
+            <Style x:Key="Field" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
+                <Setter Property="Stroke" Value="{StaticResource FieldBorder}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="10" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="CheckBox">
+                <Setter Property="Color" Value="{StaticResource Fresh}" />
+                <Setter Property="Scale" Value="1.15" />
+            </Style>
+
+            <Style TargetType="Switch">
+                <Setter Property="OnColor" Value="{StaticResource Fresh}" />
+                <Setter Property="ThumbColor" Value="White" />
+            </Style>
+
+            <Style x:Key="HeaderTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource MainText}" />
+                <Setter Property="FontSize" Value="30" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="HeaderSubtitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource MutedText}" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource MainText}" />
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="FieldLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource MutedText}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Margin" Value="0,6,0,0" />
+            </Style>
+
+            <Style x:Key="Caption" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource MutedText}" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+                <Setter Property="TextColor" Value="{StaticResource OnAccent}" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Padding" Value="16,12" />
+                <Setter Property="MinimumHeightRequest" Value="48" />
+            </Style>
+
+            <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}" />
+
+            <Style x:Key="OutlineButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
+                <Setter Property="TextColor" Value="{StaticResource Accent}" />
+                <Setter Property="BorderColor" Value="{StaticResource Accent}" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+                <Setter Property="Padding" Value="14,8" />
+            </Style>
+
+            <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource SecondaryBackground}" />
+                <Setter Property="TextColor" Value="{StaticResource MainText}" />
+                <Setter Property="FontAttributes" Value="None" />
+            </Style>
+
+            <Style x:Key="HeaderButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}" />
+
+            <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource Danger}" />
+                <Setter Property="FontAttributes" Value="None" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Padding" Value="10,4" />
+                <Setter Property="MinimumHeightRequest" Value="36" />
+                <Setter Property="MinimumWidthRequest" Value="64" />
+            </Style>
+
+            <Style x:Key="SmallButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource SecondaryBackground}" />
+                <Setter Property="TextColor" Value="{StaticResource Accent}" />
+                <Setter Property="WidthRequest" Value="34" />
+                <Setter Property="HeightRequest" Value="34" />
+                <Setter Property="MinimumHeightRequest" Value="34" />
+                <Setter Property="CornerRadius" Value="17" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="FontSize" Value="18" />
+            </Style>
+
+            <Style x:Key="SmallActionButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Padding" Value="10,6" />
+                <Setter Property="MinimumHeightRequest" Value="38" />
+                <Setter Property="CornerRadius" Value="10" />
+            </Style>
+
+            <Style x:Key="SmallDangerActionButton" TargetType="Button" BasedOn="{StaticResource SmallActionButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource SoftDanger}" />
+                <Setter Property="TextColor" Value="{StaticResource Danger}" />
+            </Style>
+
+            <Style x:Key="FloatingButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                <Setter Property="HorizontalOptions" Value="End" />
+                <Setter Property="VerticalOptions" Value="End" />
+                <Setter Property="Margin" Value="0,0,16,16" />
+                <Setter Property="Padding" Value="22,14" />
+                <Setter Property="CornerRadius" Value="26" />
+                <Setter Property="MinimumHeightRequest" Value="52" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="Black" Opacity="0.18" Radius="10" Offset="0,4" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="Header" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource PageBackground}" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="Padding" Value="20,28,20,8" />
+            </Style>
+
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
+                <Setter Property="Stroke" Value="{StaticResource LineColor}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="14" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
